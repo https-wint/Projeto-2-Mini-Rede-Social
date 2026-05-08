@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --sidebar: #111111;
+      --chat-bg: #0a0a0a;
+      --message-sent: #1e88e5;
+      --message-received: #1f1f1f;
+      --text: #e0e0e0;
+      --text-light: #aaaaaa;
+      --border: #222;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 380px;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      padding: 15px 20px;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .search {
+      padding: 10px 15px;
+      background: #1f1f1f;
+      margin: 10px;
+      border-radius: 8px;
+      color: var(--text-light);
+    }
+
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .chat-item {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .chat-item:hover, .chat-item.active {
+      background: #1f1f1f;
+    }
+
+    .chat-item img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+
+    .chat-name { font-weight: 600; }
+    .chat-preview {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Chat Principal */
+    .main-chat {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #0a0a0a;
+    }
+
+    .chat-header {
+      padding: 15px 20px;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chat-header img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+    }
+
+    /* Área das Mensagens - PRETO SÓLIDO */
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #0a0a0a;   /* Preto puro */
+    }
+
+    .message {
+      max-width: 65%;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .message.sent {
+      align-self: flex-end;
+      background: var(--message-sent);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message.received {
+      align-self: flex-start;
+      background: var(--message-received);
+      border-bottom-left-radius: 4px;
+    }
+
+    .time {
+      font-size: 0.7rem;
+      text-align: right;
+      margin-top: 4px;
+      opacity: 0.75;
+    }
+
+    /* Input */
+    .input-area {
+      padding: 12px 20px;
+      background: #1a1a1a;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-area input {
+      flex: 1;
+      background: #252525;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .input-area button {
+      background: none;
+      border: none;
+      color: #00b4ff;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="header">
+      <img src="https://i.pravatar.cc/150?img=11" alt="Você">
+      <h2>WhatsApp</h2>
+      <div>⋯</div>
+    </div>
+
+    <div class="search">🔍 Buscar ou começar conversa</div>
+
+    <div class="chat-list">
+      <div class="chat-item active">
+        <img src="https://i.pravatar.cc/150?img=68" alt="">
+        <div>
+          <div class="chat-name">Ana Clara</div>
+          <div class="chat-preview">Te mando depois ❤️</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <div class="main-chat">
+    <div class="chat-header">
+      <img src="https://i.pravatar.cc/150?img=68" alt="">
+      <div>
+        <div class="chat-name">Ana Clara</div>
+        <div style="color:#888; font-size:0.85rem;">online</div>
+      </div>
+    </div>
+
+    <div class="messages" id="messages">
+      <!-- Mensagens de exemplo -->
+      <div class="message received">
+        Oi, tudo bem?<br>
+        <div class="time">10:32</div>
+      </div>
+      <div class="message sent">
+        Tudo ótimo e contigo?<br>
+        <div class="time">10:33</div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="messageInput" placeholder="Digite uma mensagem..." onkeypress="if(event.key === 'Enter') sendMessage()">
+      <button onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const messages = document.getElementById('messages');
+      const msg = document.createElement('div');
+      msg.className = 'message sent';
+      msg.innerHTML = `${text}<div class="time">agora</div>`;
+      messages.appendChild(msg);
+      messages.scrollTop = messages.scrollHeight;
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
